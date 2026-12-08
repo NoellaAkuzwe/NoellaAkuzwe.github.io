@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noella Akuzwe — Software Engineer</title>
+  <meta name="description" content="Noella Akuzwe — software engineer working across cloud infrastructure, distributed systems and applied AI. Seattle, WA." />
+  <meta property="og:title" content="Noella Akuzwe — Software Engineer" />
+  <meta property="og:description" content="Cloud infrastructure, distributed systems and applied AI. Seattle, WA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236C3BFF'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='800' fill='%23FFC53D'>NA</text></svg>" />
+  <style>
+    :root {
+      --cream: #FFF6E9;
+      --ink: #1A1033;
+      --ink-soft: #4A4166;
+      --violet: #6C3BFF;
+      --coral: #FF5A36;
+      --sun: #FFC53D;
+      --teal: #00B3A4;
+      --pink: #FF4FA3;
+      --line: #1A1033;
+      --radius: 22px;
+      --shadow: 6px 6px 0 var(--ink);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: "Bricolage Grotesque", "Inter", sans-serif; line-height: 1.05; letter-spacing: -0.02em; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* ---------- Nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 246, 233, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--ink);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo {
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.3rem; text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo span.badge {
+      background: var(--violet); color: var(--sun); border: 2px solid var(--ink);
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 0.95rem;
+    }
+    .nav-links { display: flex; gap: 6px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 8px 14px; border-radius: 999px;
+      transition: background 0.2s;
+    }
+    .nav-links a:hover { background: var(--sun); }
+    .nav-links a.cta { background: var(--ink); color: var(--cream); }
+    .nav-links a.cta:hover { background: var(--coral); color: var(--ink); }
+    .menu-btn { display: none; background: none; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 80px 0 60px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+    .hello {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--teal); color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-weight: 600; margin-bottom: 24px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cream); border: 2px solid var(--ink); animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { transform: scale(1.35); } }
+    .hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; margin-bottom: 20px; }
+    .hero h1 .hl { position: relative; white-space: nowrap; color: var(--violet); }
+    .hero h1 .hl::after {
+      content: ""; position: absolute; left: -4px; right: -4px; bottom: 6px; height: 0.28em; background: var(--sun); z-index: -1; border-radius: 4px;
+    }
+    .tagline { font-size: 1.25rem; color: var(--ink-soft); max-width: 560px; margin-bottom: 32px; }
+    .tagline strong { color: var(--ink); }
+    .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700;
+      padding: 14px 24px; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn.primary { background: var(--coral); }
+    .btn.secondary { background: #fff; }
+
+    .hero-card {
+      background: var(--violet); color: var(--cream); border: 2px solid var(--ink); border-radius: var(--radius);
+      box-shadow: 10px 10px 0 var(--ink); padding: 28px; transform: rotate(2deg); position: relative;
+    }
+    .hero-card .mono { color: var(--sun); }
+    .hero-card h3 { font-size: 1.6rem; margin: 8px 0 18px; }
+    .roles { list-style: none; display: grid; gap: 10px; }
+    .roles li {
+      background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 12px;
+      padding: 10px 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+    }
+    .roles li i { font-style: normal; font-size: 1.2rem; }
+    .sticker {
+      position: absolute; top: -26px; right: -18px; background: var(--sun); color: var(--ink); border: 2px solid var(--ink);
+      border-radius: 50%; width: 92px; height: 92px; display: grid; place-items: center; text-align: center;
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 0.85rem; line-height: 1.1; transform: rotate(-12deg);
+    }
+    .blob { position: absolute; border-radius: 50%; filter: blur(0); z-index: -1; opacity: 0.9; }
+    .blob.b1 { width: 340px; height: 340px; background: var(--pink); top: -120px; right: -120px; opacity: 0.18; }
+    .blob.b2 { width: 220px; height: 220px; background: var(--teal); bottom: -80px; left: -80px; opacity: 0.18; }
+
+    /* ---------- Marquee ---------- */
+    .marquee { background: var(--ink); color: var(--cream); border-block: 2px solid var(--ink); overflow: hidden; padding: 16px 0; }
+    .marquee-track { display: flex; gap: 40px; width: max-content; animation: scroll 32s linear infinite; }
+    .marquee span { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.4rem; white-space: nowrap; }
+    .marquee span.star { color: var(--sun); }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ---------- Sections ---------- */
+    section { padding: 96px 0; }
+    .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 48px; flex-wrap: wrap; }
+    .section-head .num {
+      font-family: "JetBrains Mono", monospace; font-weight: 500; background: var(--ink); color: var(--sun);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .section-head h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; }
+
+    /* ---------- Impact stats ---------- */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .stat {
+      border: 2px solid var(--ink); border-radius: var(--radius); padding: 26px 22px; box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+    .stat:hover { transform: translateY(-4px) rotate(-1deg); }
+    .stat b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1; margin-bottom: 10px; }
+    .stat p { font-size: 0.95rem; font-weight: 500; }
+    .s1 { background: var(--sun); } .s2 { background: var(--teal); } .s3 { background: var(--pink); } .s4 { background: #fff; }
+
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+    .about-text p { font-size: 1.15rem; margin-bottom: 18px; color: var(--ink-soft); }
+    .about-text p strong { color: var(--ink); }
+    .facts { border: 2px solid var(--ink); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+    .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 16px 22px; border-bottom: 2px dashed rgba(26, 16, 51, 0.2); }
+    .facts div:last-child { border-bottom: 0; }
+    .facts dt { font-weight: 600; color: var(--ink-soft); }
+    .facts dd { font-weight: 700; text-align: right; }
+
+    /* ---------- Experience ---------- */
+    #experience { background: var(--violet); color: var(--cream); border-block: 2px solid var(--ink); }
+    #experience .section-head .num { background: var(--sun); color: var(--ink); }
+    .timeline { display: grid; gap: 28px; }
+    .job {
+      background: var(--cream); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius);
+      box-shadow: 8px 8px 0 var(--ink); padding: 32px; display: grid; grid-template-columns: 220px 1fr; gap: 32px;
+    }
+    .job-meta .mono { display: inline-block; background: var(--sun); border: 2px solid var(--ink); border-radius: 8px; padding: 3px 8px; margin-bottom: 12px; }
+    .job-meta h3 { font-size: 1.35rem; margin-bottom: 6px; }
+    .job-meta p { color: var(--ink-soft); font-size: 0.95rem; }
+    .job h4 { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.3rem; margin-bottom: 14px; }
+    .job ul { list-style: none; display: grid; gap: 10px; }
+    .job li { padding-left: 28px; position: relative; }
+    .job li::before { content: "→"; position: absolute; left: 0; font-weight: 800; color: var(--coral); }
+    .job li b { background: var(--sun); padding: 0 4px; border-radius: 4px; }
+    .sub-role { margin-top: 24px; padding-top: 20px; border-top: 2px dashed rgba(26, 16, 51, 0.25); }
+    .sub-role .when { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--ink-soft); display: block; margin-bottom: 8px; }
+
+    /* ---------- Projects ---------- */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .project {
+      border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px;
+      display: flex; flex-direction: column; background: #fff; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--ink); }
+    .project.featured { grid-column: span 2; background: var(--ink); color: var(--cream); display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; }
+    .project.featured .p-desc { color: rgba(255, 246, 233, 0.8); }
+    .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+    .p-icon { width: 54px; height: 54px; border-radius: 16px; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 1.6rem; }
+    .p-label { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; border: 2px solid currentColor; }
+    .project h3 { font-size: 1.7rem; margin-bottom: 12px; }
+    .p-desc { color: var(--ink-soft); margin-bottom: 18px; }
+    .project ul { list-style: none; display: grid; gap: 8px; margin-bottom: 22px; }
+    .project ul li { padding-left: 22px; position: relative; font-size: 0.97rem; }
+    .project ul li::before { content: "✦"; position: absolute; left: 0; color: var(--coral); }
+    .project.featured ul li::before { color: var(--sun); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .tag { font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--cream); color: var(--ink); }
+    .p-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; margin-top: 18px; border-bottom: 3px solid var(--coral); width: fit-content; }
+    .project.featured .p-link { border-color: var(--sun); }
+    .flow { display: grid; gap: 12px; align-content: center; }
+    .flow-step {
+      display: flex; align-items: center; gap: 12px; border: 2px solid var(--cream); border-radius: 14px; padding: 12px 16px;
+      font-weight: 600; font-size: 0.95rem;
+    }
+    .flow-step span { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--ink); font-weight: 800; font-size: 0.85rem; }
+    .flow-arrow { text-align: center; color: var(--sun); font-weight: 800; line-height: 0.6; }
+    .c-sun { background: var(--sun); } .c-teal { background: var(--teal); } .c-pink { background: var(--pink); } .c-coral { background: var(--coral); } .c-violet { background: var(--violet); }
+
+    /* ---------- Skills ---------- */
+    #skills { background: var(--sun); border-block: 2px solid var(--ink); }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .skill-box { background: var(--cream); border: 2px solid var(--ink); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+    .skill-box h3 { font-size: 1.3rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 600; font-size: 0.92rem; background: #fff; transition: background 0.2s, transform 0.2s; }
+    .chip:hover { background: var(--teal); transform: rotate(-3deg); }
+
+    /* ---------- Education ---------- */
+    .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .edu-card { border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px; background: #fff; }
+    .edu-card.alt { background: var(--teal); }
+    .edu-card .mono { color: var(--ink-soft); }
+    .edu-card h3 { font-size: 1.6rem; margin: 8px 0 10px; }
+
+    /* ---------- Contact ---------- */
+    #contact { background: var(--coral); border-top: 2px solid var(--ink); text-align: center; }
+    #contact h2 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; margin-bottom: 18px; }
+    #contact p { font-size: 1.2rem; max-width: 620px; margin: 0 auto 36px; }
+    #contact .btns { justify-content: center; }
+    #contact .btn.secondary { background: var(--cream); }
+    #contact .btn.dark { background: var(--ink); color: var(--cream); }
+    footer { background: var(--ink); color: var(--cream); padding: 28px 0; font-size: 0.9rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .marquee-track, .dot { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .job, .project.featured { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .skills { grid-template-columns: 1fr; }
+      .projects { grid-template-columns: 1fr; }
+      .project.featured { grid-column: span 1; }
+      .edu { grid-template-columns: 1fr; }
+      .hero-card { transform: none; margin-top: 16px; }
+      .job { gap: 18px; }
+    }
+    @media (max-width: 720px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; background: var(--cream);
+        border-bottom: 2px solid var(--ink); padding: 12px 24px 20px;
+      }
+      .nav-links.open { display: flex; }
+      section { padding: 72px 0; }
+      .hero { padding-top: 48px; }
+      .sticker { right: 8px; }
+    }
+    @media (max-width: 460px) {
+      .stats { grid-template-columns: 1fr; }
+      .facts div { flex-direction: column; gap: 2px; }
+      .facts dd { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#top" class="logo"><span class="badge">NA</span> Noella Akuzwe</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact" class="cta">Say hi 👋</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="top">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="hello"><span class="dot"></span> Open to new roles · Seattle, WA</span>
+        <h1>Hi, I'm <span class="hl">Noella.</span></h1>
+        <p class="tagline">
+          I'm a software engineer who has <strong>run cloud infrastructure at scale</strong> at Oracle Cloud Infrastructure,
+          and I build <strong>AI tools people can trust</strong>. I like the space where systems, data, and the people who depend on them meet.
+        </p>
+        <div class="btns">
+          <a href="#projects" class="btn primary">See my work →</a>
+          <a href="resume.pdf" class="btn secondary" target="_blank" rel="noopener">📄 Résumé</a>
+        </div>
+      </div>
+      <aside class="hero-card reveal">
+        <div class="sticker">Ready to start now</div>
+        <span class="mono">What I'm looking for</span>
+        <h3>Roles where I can build, run &amp; explain systems</h3>
+        <ul class="roles">
+          <li><i>🧭</i> Technical Program / Solutions Engineering</li>
+          <li><i>☁️</i> Cloud Infrastructure &amp; SRE</li>
+          <li><i>🤖</i> ML / Applied AI Engineering</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Distributed systems</span><span class="star">✦</span>
+      <span>Observability &amp; telemetry</span><span class="star">✦</span>
+      <span>Kafka</span><span class="star">✦</span>
+      <span>Terraform</span><span class="star">✦</span>
+      <span>RAG pipelines</span><span class="star">✦</span>
+      <span>On-call &amp; incident response</span><span class="star">✦</span>
+      <span>Java · Python · C++</span><span class="star">✦</span>
+      <span>Distributed systems</span><span class="star">✦</span>
+      <span>Observability &amp; telemetry</span><span class="star">✦</span>
+      <span>Kafka</span><span class="star">✦</span>
+      <span>Terraform</span><span class="star">✦</span>
+      <span>RAG pipelines</span><span class="star">✦</span>
+      <span>On-call &amp; incident response</span><span class="star">✦</span>
+      <span>Java · Python · C++</span><span class="star">✦</span>
+    </div>
+  </div>
+
+  <!-- ================= IMPACT + ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat s1 reveal"><b>48%</b><p>less Java heap after redesigning a data structure around memory-mapped files</p></div>
+        <div class="stat s2 reveal"><b>20→98%</b><p>unit-test coverage on pull-based metric collection</p></div>
+        <div class="stat s3 reveal"><b>Multi-region</b><p>primary &amp; region-build on-call for OCI's telemetry platform</p></div>
+        <div class="stat s4 reveal"><b>20 schools</b><p>in Rwanda where I trained teachers on Arduino curricula</p></div>
+      </div>
+
+      <div class="section-head" style="margin-top: 96px;">
+        <span class="num">01</span><h2>About me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            At <strong>Oracle Cloud Infrastructure</strong> I built and operated Java backend services for OCI's distributed
+            telemetry platform — shipping through staged rollouts across regions and realms, scaling capacity, rebalancing
+            Kafka partitions, and getting paged when things broke.
+          </p>
+          <p>
+            Some of my favourite work was the <strong>people side</strong> of infrastructure: onboarding internal teams,
+            untangling their monitoring requirements, and coordinating incident response across service teams.
+          </p>
+          <p>
+            Outside work I build <strong>applied AI</strong> — most recently Imboni AI, a RAG system that helps teachers draft
+            lesson plans from their own materials, with guardrails that flag unsupported claims for human review. It connects
+            back to my time training teachers in Rwanda.
+          </p>
+        </div>
+        <dl class="facts reveal">
+          <div><dt>Based in</dt><dd>Seattle, WA</dd></div>
+          <div><dt>Most recently</dt><dd>Software Engineer, OCI</dd></div>
+          <div><dt>Focus</dt><dd>Backend &amp; distributed systems</dd></div>
+          <div><dt>Education</dt><dd>B.S. Computer Science, Tufts</dd></div>
+          <div><dt>Availability</dt><dd>Immediately</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><span class="num">02</span><h2>Experience</h2></div>
+      <div class="timeline">
+
+        <article class="job reveal">
+          <div class="job-meta">
+            <span class="mono">Jun 2025 – Nov 2026</span>
+            <h3>Oracle Cloud Infrastructure</h3>
+            <p>Seattle, WA</p>
+          </div>
+          <div>
+            <h4>Software Engineer, Observability &amp; Telemetry</h4>
+            <ul>
+              <li>Built and operated Java backend services for OCI's distributed telemetry platform; shipped releases across regions and realms through staged rollouts.</li>
+              <li>Cut Java heap usage by <b>48%</b> by analyzing production heap dumps and redesigning a data structure to read record offsets from memory-mapped files.</li>
+              <li>Raised unit-test coverage for pull-based metric collection from <b>20% to 98%</b>, including metric-graph edge cases.</li>
+              <li>Scaled telemetry infrastructure across regions — provisioning capacity, redistributing Kafka partitions, and replacing unhealthy hosts.</li>
+              <li>Primary and region-build on-call: diagnosed API failures and unhealthy hosts, and coordinated incident response with other service teams.</li>
+              <li>Integrated Telemetry with a regional testing framework (Java + Terraform) so engineers could validate services in new regions before dependencies were ready.</li>
+              <li>Onboarded internal OCI teams to Telemetry — clarifying monitoring requirements and troubleshooting REST endpoints and configuration.</li>
+            </ul>
+            <div class="sub-role">
+              <span class="when">MAY 2024 – AUG 2024</span>
+              <h4>Software Engineering Intern, Region Build</h4>
+              <ul>
+                <li>Gathered requirements from cloud engineers and built a Java + Terraform monitoring tool to surface underused cloud infrastructure.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="job-meta">
+            <span class="mono">Feb 2023 – Aug 2023</span>
+            <h3>Tufts Center for Engineering Education &amp; Outreach</h3>
+            <p>Medford, MA</p>
+          </div>
+          <div>
+            <h4>Project Intern</h4>
+            <ul>
+              <li>Developed Arduino curricula and trained teachers across <b>20 high schools</b> in Rwanda.</li>
+              <li>Helped organize a STEM competition for roughly <b>400 attendees</b>.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <!-- To link each project to its repo, replace the href on its "View on GitHub" link. -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><span class="num">03</span><h2>Things I've built</h2></div>
+      <div class="projects">
+
+        <article class="project featured reveal">
+          <div>
+            <div class="p-top">
+              <div class="p-icon c-sun">📚</div>
+              <span class="p-label" style="color: var(--sun);">Applied AI · Featured</span>
+            </div>
+            <h3>Imboni AI</h3>
+            <p class="p-desc">A retrieval-augmented generation platform that drafts STEM lesson plans from a teacher's own documents — built so teachers stay in control of what reaches the classroom.</p>
+            <ul>
+              <li>Backend APIs and a RAG pipeline that grounds drafts in source documents.</li>
+              <li>Checks for unsupported statements; flagged drafts are routed to teacher review.</li>
+              <li>An evaluation harness to compare retrieval approaches and test failure cases on a synthetic dataset.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">RAG</span>
+            </div>
+            <a class="p-link" href="https://github.com/NoellaAkuzwe" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </div>
+          <div class="flow" aria-label="How Imboni AI works">
+            <div class="flow-step"><span class="c-sun">1</span> Teacher uploads source documents</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><span class="c-teal">2</span> Retrieve relevant passages (pgvector)</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><span class="c-pink">3</span> Draft lesson plan grounded in sources</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><span class="c-coral">4</span> Flag unsupported claims → teacher review</div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="p-top">
+            <div class="p-icon c-teal">🧠</div>
+            <span class="p-label">Machine learning</span>
+          </div>
+          <h3>ML framework solutions</h3>
+          <p class="p-desc">Re-implementations of Tufts CS 135 machine-learning assignments using production ML frameworks.</p>
+          <ul>
+            <li>Solutions built with scikit-learn, PyTorch, and Spark ML.</li>
+            <li>Shows the same problems solved across classic and deep-learning tooling.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">PyTorch</span><span class="tag">Spark ML</span>
+          </div>
+          <a class="p-link" href="https://github.com/NoellaAkuzwe" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+
+        <article class="project reveal">
+          <div class="p-top">
+            <div class="p-icon c-pink">🧩</div>
+            <span class="p-label">Full-stack</span>
+          </div>
+          <h3>Full-stack web app</h3>
+          <p class="p-desc">An end-to-end application with a Python API backend and a React-based frontend.</p>
+          <ul>
+            <li>REST API built with FastAPI.</li>
+            <li>Frontend built with Next.js.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Next.js</span><span class="tag">TypeScript</span>
+          </div>
+          <a class="p-link" href="https://github.com/NoellaAkuzwe" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+
+        <article class="project reveal">
+          <div class="p-top">
+            <div class="p-icon c-violet">🌐</div>
+            <span class="p-label">Networking</span>
+          </div>
+          <h3>Networked systems in C</h3>
+          <p class="p-desc">Low-level networking projects from Tufts coursework in networks and protocols.</p>
+          <ul>
+            <li>Socket programming in C.</li>
+            <li>UDP broadcast peer discovery.</li>
+            <li>Distributed storage and routing.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">C</span><span class="tag">Sockets</span><span class="tag">UDP</span><span class="tag">Distributed storage</span>
+          </div>
+          <a class="p-link" href="https://github.com/NoellaAkuzwe" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+
+        <article class="project reveal">
+          <div class="p-top">
+            <div class="p-icon c-coral">✈️</div>
+            <span class="p-label">Algorithms</span>
+          </div>
+          <h3>FlightFinder</h3>
+          <p class="p-desc">A lowest-cost flight search engine for routes with up to three layovers.</p>
+          <ul>
+            <li>Results validated against brute-force searches on sample data.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">C++17</span><span class="tag">JavaScript</span><span class="tag">Graph search</span>
+          </div>
+          <a class="p-link" href="https://github.com/NoellaAkuzwe" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><span class="num">04</span><h2>Toolbox</h2></div>
+      <div class="skills">
+        <div class="skill-box reveal">
+          <h3>💬 Languages</h3>
+          <div class="chips">
+            <span class="chip">Java</span><span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">SQL</span><span class="chip">JavaScript</span>
+          </div>
+        </div>
+        <div class="skill-box reveal">
+          <h3>⚙️ Backend &amp; data</h3>
+          <div class="chips">
+            <span class="chip">Spring Boot</span><span class="chip">REST APIs</span><span class="chip">Kafka</span><span class="chip">PostgreSQL</span><span class="chip">pgvector</span><span class="chip">FastAPI</span>
+          </div>
+        </div>
+        <div class="skill-box reveal">
+          <h3>☁️ Cloud &amp; operations</h3>
+          <div class="chips">
+            <span class="chip">OCI</span><span class="chip">Kubernetes (OKE)</span><span class="chip">Terraform</span><span class="chip">Linux</span><span class="chip">Git</span><span class="chip">On-call</span><span class="chip">Testing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><span class="num">05</span><h2>Education</h2></div>
+      <div class="edu">
+        <div class="edu-card reveal">
+          <span class="mono">Tufts University · Medford, MA</span>
+          <h3>B.S. in Computer Science</h3>
+          <p>Minor in Economics</p>
+        </div>
+        <div class="edu-card alt reveal">
+          <span class="mono">Coursework highlights</span>
+          <h3>Systems, networks &amp; ML</h3>
+          <p>Networks and protocols (socket programming, distributed storage, routing) and machine learning (CS 135).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap reveal">
+      <h2>Let's build something.</h2>
+      <p>I'm available to start right away. If you're hiring for infrastructure, solutions, or applied AI, I'd love to hear from you.</p>
+      <div class="btns">
+        <a href="mailto:akuzwee.noellaa@gmail.com" class="btn dark">✉️ Email me</a>
+        <a href="https://www.linkedin.com/in/noellaakuzwe/" class="btn secondary" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/NoellaAkuzwe" class="btn secondary" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Noella Akuzwe</span>
+      <span>Built with plain HTML &amp; CSS · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const btn = document.querySelector(".menu-btn");
+    const links = document.getElementById("nav-links");
+    btn.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    });
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      links.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }));
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
